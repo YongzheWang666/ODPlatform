@@ -78,6 +78,28 @@ SCRIPTS_DIR: Path = ROOT_DIR / "scripts"
 META_DIR: Path = ROOT_DIR / ".odp-meta"
 META_LOGGING_DIR: Path = META_DIR / "logs"
 
+# ============================================================
+# D3 增量: 数据集配置目录 + 路径辅助函数
+# ============================================================
+DATASET_CONFIGS_DIR: Path = CONFIGS_DIR / "datasets"
+
+
+def raw_dataset_root(dataset_name: str) -> Path:
+    """返回某个数据集的 raw 根目录: data/raw/<name>/
+
+    Args:
+        dataset_name: 数据集名 (= data/raw/ 下的子目录名)
+    """
+    return RAW_DATA_DIR / dataset_name
+
+
+def dataset_yaml_path(dataset_name: str) -> Path:
+    """返回某数据集的 ultralytics yaml 输出路径:
+    <DATASET_CONFIGS_DIR>/<name>.yaml
+    """
+    return DATASET_CONFIGS_DIR / f"{dataset_name}.yaml"
+
+
 # 对外暴露的要初始化的目录列表
 def get_dirs_to_initialize() -> List[Path]:
     """
@@ -102,7 +124,8 @@ def get_dirs_to_initialize() -> List[Path]:
         UNIT_TEST_DIR,
         SCRIPTS_DIR,
         DOCS_DIR,
-        META_LOGGING_DIR
+        META_LOGGING_DIR,
+        DATASET_CONFIGS_DIR  # D3新增
     ]
 
 def get_dirs_to_reset() -> List[Path]:
