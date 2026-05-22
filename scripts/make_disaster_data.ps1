@@ -1,4 +1,4 @@
-# scripts/make_disaster_data.ps1
+﻿# scripts/make_disaster_data.ps1
 # 为 D2.5 课程造灾难现场数据
 
 Write-Host "🎬 准备灾难现场..."
