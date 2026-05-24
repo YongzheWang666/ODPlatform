@@ -9,10 +9,12 @@ from odp_platform.data_pipeline.registry import (
     register,
 )
 from odp_platform.data_pipeline.service import convert_data_to_yolo
+from odp_platform.data_pipeline.orchestrator import DatasetPipeline
 
 __all__ = [
     "ConvertOptions",
     "convert_data_to_yolo",
     "list_capabilities",
     "register",
+    "DatasetPipeline",
 ]
