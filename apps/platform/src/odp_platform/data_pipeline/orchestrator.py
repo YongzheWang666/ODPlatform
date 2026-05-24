@@ -23,6 +23,7 @@ from typing import List, Optional
 
 from odp_platform.common.constants import (
     DEFAULT_RANDOM_STATE, IMAGE_EXTENSIONS, Task,
+    COVERAGE_HARD_THRESHOLD,
 )
 from odp_platform.common.paths import (
     TRAIN_IMAGES_DIR, TRAIN_LABELS_DIR,
@@ -155,7 +156,7 @@ class DatasetPipeline:
     # 内部辅助
     # ------------------------------------------------------------
     def _check_raw(self) -> None:
-        """阶段 9 第一版: 只检查目录存在。阶段 10 会加覆盖率前置。"""
+        """检查 raw 目录结构，并在转换前执行图像-标注覆盖率 fail-fast。"""
         if not self.raw_root.is_dir():
             raise FileNotFoundError(
                 f"数据集目录不存在: {self.raw_root}"
@@ -167,6 +168,49 @@ class DatasetPipeline:
         if not self.raw_annotations.is_dir():
             raise FileNotFoundError(
                 f"缺少 annotations 子目录: {self.raw_annotations}"
+            )
+
+        image_exts_lower = {ext.lower() for ext in IMAGE_EXTENSIONS}
+        image_stems = {
+            p.stem
+            for p in self.raw_images.iterdir()
+            if p.is_file() and p.suffix.lower() in image_exts_lower
+        }
+
+        if self.annotation_format == "pascal_voc":
+            ann_stems = {
+                p.stem
+                for p in self.raw_annotations.glob("*.xml")
+                if p.is_file()
+            }
+        elif self.annotation_format == "yolo":
+            ann_stems = {
+                p.stem
+                for p in self.raw_annotations.glob("*.txt")
+                if p.is_file()
+            }
+        else:
+            # COCO 是 json 管整个数据集，不适合用 stem 覆盖率检查
+            return
+
+        if not image_stems:
+            raise ValueError(f"未找到任何图像文件: {self.raw_images}")
+
+        matched = image_stems & ann_stems
+        coverage = len(matched) / len(image_stems)
+
+        logger.info(
+            f"raw 覆盖率检查: images={len(image_stems)}, "
+            f"annotations={len(ann_stems)}, matched={len(matched)}, "
+            f"coverage={coverage:.2%}"
+        )
+
+        if coverage < COVERAGE_HARD_THRESHOLD:
+            raise ValueError(
+                f"图像-标注覆盖率过低: {coverage:.2%} "
+                f"(matched={len(matched)}, images={len(image_stems)}), "
+                f"低于硬阈值 {COVERAGE_HARD_THRESHOLD:.0%}。"
+                f"请检查 data/raw/{self.dataset_name}/images 与 annotations 是否匹配。"
             )
 
     def _pair_images_with_labels(self, labels_dir: Path) -> PairList:
