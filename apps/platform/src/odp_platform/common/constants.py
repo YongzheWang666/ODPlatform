@@ -69,3 +69,7 @@ COVERAGE_HARD_THRESHOLD: float = 0.5
 
 COVERAGE_SOFT_THRESHOLD: float = 0.9
 """图像-标注覆盖率软阈值: 低于此值仅警告。"""
+
+# D4新增：数据验证相关，数据标签缺失的比例分级
+PAIR_MISSING_ERROR_RATIO: float = 0.5
+PAIR_MISSING_WARN_RATIO: float = 0.05

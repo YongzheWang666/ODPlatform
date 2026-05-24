@@ -125,7 +125,8 @@ def get_dirs_to_initialize() -> List[Path]:
         SCRIPTS_DIR,
         DOCS_DIR,
         META_LOGGING_DIR,
-        DATASET_CONFIGS_DIR  # D3新增
+        DATASET_CONFIGS_DIR,  # D3新增
+        VALIDATION_RUNS_DIR  # D4 新增
     ]
 
 def get_dirs_to_reset() -> List[Path]:
@@ -178,7 +179,11 @@ def is_protected(path: Path) -> bool:
     return False
 
 
+VALIDATION_RUNS_DIR: Path = RUNS_DIR / "data_validation"
 
+def validation_run_dir(run_id: str) -> Path:
+    # 返回某次验证运行的产出目录
+    return VALIDATION_RUNS_DIR / run_id
 
 
 if __name__ == "__main__":
