@@ -19,9 +19,11 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
+if TYPE_CHECKING:
+    from odp_platform.data_validation.snapshot import DatasetSnapshot
 
 
 # ============================================================
@@ -99,6 +101,7 @@ class CheckContext:
     永远不改 check 函数签名 —— 这是 CheckContext 这层包装的全部意义。
     """
     yaml_path: Path
+    snapshot: "DatasetSnapshot"
 
 
 
