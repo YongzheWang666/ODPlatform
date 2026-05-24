@@ -126,7 +126,6 @@ def get_dirs_to_initialize() -> List[Path]:
         DOCS_DIR,
         META_LOGGING_DIR,
         DATASET_CONFIGS_DIR,  # D3新增
-        VALIDATION_RUNS_DIR  # D4 新增
     ]
 
 def get_dirs_to_reset() -> List[Path]:
