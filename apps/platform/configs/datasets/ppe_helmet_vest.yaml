@@ -1,0 +1,31 @@
+path: E:\ODPlatform\data\datasets\ppe_helmet_vest
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 11
+names:
+  0: Person
+  1: boots
+  2: gloves
+  3: goggles
+  4: helmet
+  5: no_boots
+  6: no_gloves
+  7: no_goggle
+  8: no_helmet
+  9: none
+  10: vest
+
+odp_meta:
+  dataset: ppe_helmet_vest
+  source_format: yolo
+  task: detect
+  schema_version: 1
+  roboflow:
+    workspace: smart-cans
+    project: ppe-helmet-vest-detection-vou1p
+    version: 1
+    license: CC BY 4.0
+    url: https://universe.roboflow.com/smart-cans/ppe-helmet-vest-detection-vou1p/dataset/1
