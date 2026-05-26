@@ -83,6 +83,11 @@ META_LOGGING_DIR: Path = META_DIR / "logs"
 # ============================================================
 DATASET_CONFIGS_DIR: Path = CONFIGS_DIR / "datasets"
 
+# ============================================================
+# D5 增量: 运行时配置目录 + 路径辅助函数
+# ============================================================
+RUNTIME_CONFIGS_DIR: Path = CONFIGS_DIR / "runtime"
+
 
 def raw_dataset_root(dataset_name: str) -> Path:
     """返回某个数据集的 raw 根目录: data/raw/<name>/
@@ -98,6 +103,10 @@ def dataset_yaml_path(dataset_name: str) -> Path:
     <DATASET_CONFIGS_DIR>/<name>.yaml
     """
     return DATASET_CONFIGS_DIR / f"{dataset_name}.yaml"
+
+
+def runtime_config_path(name: str) -> Path:
+    return RUNTIME_CONFIGS_DIR / f"{name}.yaml"
 
 
 # 对外暴露的要初始化的目录列表
@@ -126,6 +135,7 @@ def get_dirs_to_initialize() -> List[Path]:
         DOCS_DIR,
         META_LOGGING_DIR,
         DATASET_CONFIGS_DIR,  # D3新增
+        RUNTIME_CONFIGS_DIR,  # D5新增
     ]
 
 def get_dirs_to_reset() -> List[Path]:
